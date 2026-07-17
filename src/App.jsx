@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { STRINGS } from "./data/constants";
 import Navbar from "./components/Navbar";
 import MobileDrawer from "./components/MobileDrawer";
@@ -10,6 +11,25 @@ import Trust from "./components/Trust";
 import Testimonials from "./components/Testimonials";
 import CTA from "./components/CTA";
 import Footer from "./components/Footer";
+import CategoryPage from "./pages/CategoryPage";
+
+function HomePage({ lang, L, statsRef, statsInView, tab, setTab }) {
+  return (
+    <>
+      <Hero lang={lang} L={L} statsRef={statsRef} statsInView={statsInView} />
+      <div
+        className="h-2 w-full"
+        style={{ background: "repeating-linear-gradient(135deg, #f2811d 0 16px, #0e1826 16px 32px)" }}
+      />
+      <Categories lang={lang} L={L} />
+      <HowItWorks lang={lang} L={L} tab={tab} setTab={setTab} />
+      <Heroes lang={lang} L={L} />
+      <Trust lang={lang} L={L} />
+      <Testimonials L={L} />
+      <CTA L={L} />
+    </>
+  );
+}
 
 export default function App() {
   const [lang, setLang] = useState("en");
@@ -35,25 +55,21 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] text-[#0e1826] font-sans">
-      <Navbar lang={lang} setLang={setLang} L={L} scrolled={scrolled} setMobileOpen={setMobileOpen} />
-      <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} lang={lang} setLang={setLang} L={L} />
+    <BrowserRouter>
+      <div className="min-h-screen bg-[#f7f8fa] text-[#0e1826] font-sans">
+        <Navbar lang={lang} setLang={setLang} L={L} scrolled={scrolled} setMobileOpen={setMobileOpen} />
+        <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} lang={lang} setLang={setLang} L={L} />
 
-      <Hero lang={lang} L={L} statsRef={statsRef} statsInView={statsInView} />
+        <Routes>
+          <Route
+            path="/"
+            element={<HomePage lang={lang} L={L} statsRef={statsRef} statsInView={statsInView} tab={tab} setTab={setTab} />}
+          />
+          <Route path="/category/:id" element={<CategoryPage lang={lang} />} />
+        </Routes>
 
-      {/* hazard strip — signature brand element */}
-      <div
-        className="h-2 w-full"
-        style={{ background: "repeating-linear-gradient(135deg, #f2811d 0 16px, #0e1826 16px 32px)" }}
-      />
-
-      <Categories lang={lang} L={L} />
-      <HowItWorks lang={lang} L={L} tab={tab} setTab={setTab} />
-      <Heroes lang={lang} L={L} />
-      <Trust lang={lang} L={L} />
-      <Testimonials L={L} />
-      <CTA L={L} />
-      <Footer lang={lang} L={L} />
-    </div>
+        <Footer lang={lang} L={L} />
+      </div>
+    </BrowserRouter>
   );
 }

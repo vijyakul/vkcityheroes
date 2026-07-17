@@ -1,9 +1,12 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { SERVICES } from "../data/constants";
 import { SERVICE_ICONS } from "../data/iconMap";
 
 export default function Categories({ lang, L }) {
+  const navigate = useNavigate();
+
   return (
     <section id="categories" className="py-16 px-5 md:px-10 bg-white">
       <div className="max-w-6xl mx-auto">
@@ -17,6 +20,7 @@ export default function Categories({ lang, L }) {
             return (
               <button
                 key={s.id}
+                onClick={() => navigate(`/category/${s.id}`)}
                 className="text-left p-5 rounded-2xl bg-white/60 backdrop-blur-md border border-slate-100 hover:border-[#f2811d]/50 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md relative group"
               >
                 <ArrowUpRight
